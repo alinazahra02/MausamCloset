@@ -1,0 +1,32 @@
+# Cloudflare Worker for Mausam Closet: WhatsApp alerts + traffic.
+name = "mausam-closet"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Runs every hour on the hour (UTC). The code converts to Pakistan time.
+[triggers]
+crons = ["0 * * * *"]
+
+# Subscribers live here. Create it with:  npx wrangler kv namespace create SUBS
+# then paste the id it prints below.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "PASTE_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# Your hosted app's address, so only it can call the API (use "*" while testing).
+ALLOWED_ORIGIN = "*"
+# The WhatsApp number people message, digits with country code (shown on the app's sign-up card).
+WA_DISPLAY_NUMBER = ""
+# Name of your approved message template for scheduled messages (see README). Leave empty to test inside the 24-hour window.
+WA_TEMPLATE = ""
+WA_TEMPLATE_LANG = "en"
+
+# Secrets: set each with  npx wrangler secret put NAME   (never commit them)
+#   WA_TOKEN         WhatsApp Cloud API access token
+#   WA_PHONE_ID      WhatsApp phone number ID
+#   WA_VERIFY_TOKEN  any string you choose; type the same one in Meta's webhook settings
+#   WA_APP_SECRET    your Meta app secret (checks that webhook calls really come from Meta)
+#   TOMTOM_KEY       TomTom API key for live traffic (optional)
+#   ANTHROPIC_API_KEY  Claude API key for outfit labels (optional; from platform.claude.com)
+#   OWM_API_KEY      OpenWeatherMap API key: second weather source + /api/owm (optional; home.openweathermap.org/api_keys)
